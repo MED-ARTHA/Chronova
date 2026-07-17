@@ -52,10 +52,10 @@ export function Footer() {
               <div className="w-10 h-10 bg-gradient-to-br from-luxury-gold to-luxury-rose-gold rounded-lg flex items-center justify-center">
                 <span className="text-luxury-black font-bold">⌚</span>
               </div>
-              <span className="font-heading text-luxury-white text-lg">Luxe</span>
+              <span className="font-heading text-luxury-white text-lg">Chronova</span>
             </div>
             <p className="text-luxury-light-gray text-sm mb-6">
-              Crafting timeless luxury watches since 1950.
+              Crafting timeless luxury watches for collectors and modern connoisseurs.
             </p>
             <div className="flex gap-3">
               {socialLinks.map((social) => (
@@ -104,7 +104,7 @@ export function Footer() {
         {/* Bottom Section */}
         <div className="flex flex-col md:flex-row justify-between items-center gap-6">
           <p className="text-luxury-light-gray text-sm">
-            © {currentYear} Luxe Watches. All rights reserved.
+            © {currentYear} Chronova. All rights reserved.
           </p>
           <div className="flex items-center gap-2">
             <span className="text-luxury-light-gray text-sm">Made with</span>

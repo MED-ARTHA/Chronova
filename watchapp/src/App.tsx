@@ -1,7 +1,7 @@
-import ProductDetails from '@/pages/ProductDetails'
+import ChronovaMarketplace from '@/pages/ChronovaMarketplace'
 
 function App() {
-  return <ProductDetails />
+  return <ChronovaMarketplace />
 }
 
 export default App

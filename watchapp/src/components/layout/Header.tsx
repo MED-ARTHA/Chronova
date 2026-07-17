@@ -47,7 +47,7 @@ export function Header() {
                 <span className="text-luxury-black font-bold text-lg">⌚</span>
               </div>
               <span className="font-heading text-luxury-white text-xl hidden sm:inline">
-                Luxe
+                Chronova
               </span>
             </div>
           </motion.div>

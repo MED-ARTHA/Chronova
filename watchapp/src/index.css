@@ -21,6 +21,16 @@ html {
 body {
   @apply bg-luxury-black text-luxury-light-gray font-luxury;
   line-height: 1.6;
+  background-image: radial-gradient(circle at top left, rgba(212, 175, 55, 0.12), transparent 30%);
+}
+
+#root {
+  min-height: 100vh;
+}
+
+.luxury-grid {
+  background-image: linear-gradient(rgba(212, 175, 55, 0.08) 1px, transparent 1px), linear-gradient(90deg, rgba(212, 175, 55, 0.08) 1px, transparent 1px);
+  background-size: 28px 28px;
 }
 
 h1, h2, h3, h4, h5, h6 {
