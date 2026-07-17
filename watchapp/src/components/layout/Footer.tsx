@@ -1,125 +1,31 @@
-import { motion } from 'motion/react'
-import { Heart, Mail } from 'lucide-react'
+import { ArrowUpRight, CircleUserRound, Mail, MapPin } from 'lucide-react'
+import fullLogo from '@/assets/brand/chronova-full.svg'
+
+const columns = [
+  { title: 'Discover', links: ['New arrivals', 'Collections', 'Pre-owned selection', 'Gift cards'] },
+  { title: 'Client care', links: ['Concierge', 'Delivery & returns', 'Care & service', 'Authentication'] },
+  { title: 'The Maison', links: ['Our story', 'Journal', 'Private appointments', 'Contact'] },
+]
 
 export function Footer() {
-  const currentYear = new Date().getFullYear()
-
-  const footerLinks = [
-    {
-      category: 'Collections',
-      links: ['Men', 'Women', 'Limited Edition', 'New Arrivals'],
-    },
-    {
-      category: 'Support',
-      links: ['Shipping', 'Returns', 'FAQ', 'Contact'],
-    },
-    {
-      category: 'Company',
-      links: ['About Us', 'Craftsmanship', 'Careers', 'Press'],
-    },
-    {
-      category: 'Legal',
-      links: ['Privacy', 'Terms', 'Cookies', 'Accessibility'],
-    },
-  ]
-
-  const socialLinks = [
-    { icon: Heart, href: '#', label: 'Follow' },
-    { icon: Mail, href: '#', label: 'Contact' },
-    { icon: Heart, href: '#', label: 'Like' },
-    { icon: Heart, href: '#', label: 'Share' },
-  ]
-
   return (
-    <motion.footer
-      className="bg-luxury-charcoal border-t border-luxury-gold/10 mt-20"
-      initial={{ opacity: 0 }}
-      whileInView={{ opacity: 1 }}
-      transition={{ duration: 0.5 }}
-      viewport={{ once: true }}
-    >
-      <div className="max-w-7xl mx-auto px-6 py-16">
-        {/* Main Footer Grid */}
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-5 gap-8 mb-12 pb-12 border-b border-luxury-gold/10">
-          {/* Brand Section */}
-          <motion.div
-            className="lg:col-span-1"
-            initial={{ opacity: 0, y: 20 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-          >
-            <div className="flex items-center gap-2 mb-4">
-              <div className="w-10 h-10 bg-gradient-to-br from-luxury-gold to-luxury-rose-gold rounded-lg flex items-center justify-center">
-                <span className="text-luxury-black font-bold">⌚</span>
-              </div>
-              <span className="font-heading text-luxury-white text-lg">Chronova</span>
-            </div>
-            <p className="text-luxury-light-gray text-sm mb-6">
-              Crafting timeless luxury watches for collectors and modern connoisseurs.
-            </p>
-            <div className="flex gap-3">
-              {socialLinks.map((social) => (
-                <motion.a
-                  key={social.label}
-                  href={social.href}
-                  aria-label={social.label}
-                  className="p-2 rounded-lg bg-luxury-graphite/50 text-luxury-light-gray hover:text-luxury-gold hover:bg-luxury-gold/10 transition-colors"
-                  whileHover={{ scale: 1.1 }}
-                  whileTap={{ scale: 0.95 }}
-                >
-                  <social.icon className="w-4 h-4" />
-                </motion.a>
-              ))}
-            </div>
-          </motion.div>
-
-          {/* Links Grid */}
-          {footerLinks.map((section, idx) => (
-            <motion.div
-              key={section.category}
-              initial={{ opacity: 0, y: 20 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              transition={{ delay: idx * 0.1 }}
-              viewport={{ once: true }}
-            >
-              <h3 className="font-heading text-luxury-white text-sm font-bold mb-4 uppercase tracking-wider">
-                {section.category}
-              </h3>
-              <ul className="space-y-3">
-                {section.links.map((link) => (
-                  <li key={link}>
-                    <a
-                      href="#"
-                      className="text-luxury-light-gray hover:text-luxury-gold transition-colors text-sm"
-                    >
-                      {link}
-                    </a>
-                  </li>
-                ))}
-              </ul>
-            </motion.div>
-          ))}
-        </div>
-
-        {/* Bottom Section */}
-        <div className="flex flex-col md:flex-row justify-between items-center gap-6">
-          <p className="text-luxury-light-gray text-sm">
-            © {currentYear} Chronova. All rights reserved.
-          </p>
-          <div className="flex items-center gap-2">
-            <span className="text-luxury-light-gray text-sm">Made with</span>
-            <motion.div
-              animate={{ scale: [1, 1.2, 1] }}
-              transition={{ duration: 0.6, repeat: Infinity }}
-            >
-              <Heart className="w-4 h-4 text-luxury-gold fill-luxury-gold" />
-            </motion.div>
-            <span className="text-luxury-light-gray text-sm">
-              in Switzerland
-            </span>
+    <footer id="maison" className="border-t border-white/10 bg-[#08090b]">
+      <div className="mx-auto max-w-[1440px] px-6 py-14 sm:px-8 lg:px-12 lg:py-20">
+        <div className="grid gap-12 lg:grid-cols-[1.4fr_2fr]">
+          <div>
+            <a href="#top" aria-label="Chronova home"><img src={fullLogo} alt="Chronova" className="h-10 w-auto" /></a>
+            <p className="mt-5 max-w-xs text-sm leading-7 text-white/50">A considered destination for exceptional timepieces, selected for their design, provenance, and enduring value.</p>
+            <a href="mailto:concierge@chronova.com" className="mt-7 inline-flex items-center gap-2 text-xs uppercase tracking-[0.16em] text-luxury-gold hover:text-white">Speak with a concierge <ArrowUpRight className="h-4 w-4" /></a>
+          </div>
+          <div className="grid grid-cols-2 gap-8 sm:grid-cols-3">
+            {columns.map((column) => <div key={column.title}><p className="mb-5 text-[11px] uppercase tracking-[0.18em] text-white/45">{column.title}</p><ul className="space-y-3">{column.links.map((link) => <li key={link}><a href="#" className="text-sm text-white/75 transition hover:text-luxury-gold">{link}</a></li>)}</ul></div>)}
           </div>
         </div>
+        <div className="mt-16 flex flex-col justify-between gap-5 border-t border-white/10 pt-7 text-xs text-white/40 sm:flex-row sm:items-center">
+          <p>© {new Date().getFullYear()} Chronova. All rights reserved.</p>
+          <div className="flex items-center gap-4"><span className="flex items-center gap-1.5"><MapPin className="h-3.5 w-3.5 text-luxury-gold" /> Geneva · Paris · New York</span><a href="#" aria-label="Social"><CircleUserRound className="h-4 w-4 hover:text-white" /></a><a href="#" aria-label="Community"><CircleUserRound className="h-4 w-4 hover:text-white" /></a><a href="mailto:concierge@chronova.com" aria-label="Email"><Mail className="h-4 w-4 hover:text-white" /></a></div>
+        </div>
       </div>
-    </motion.footer>
+    </footer>
   )
 }

@@ -1,367 +1,75 @@
 import { motion } from 'motion/react'
-import {
-  ChevronRight,
-  Clock3,
-  Gem,
-  ShieldCheck,
-  Sparkles,
-  Star,
-} from 'lucide-react'
+import { ArrowRight, Check, ChevronRight, Gem, Play, ShieldCheck, Sparkles } from 'lucide-react'
 import { Header } from '@/components/layout/Header'
 import { Footer } from '@/components/layout/Footer'
 import { Button } from '@/components/ui/button'
-import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card'
 
 const collections = [
-  {
-    title: 'Imperial Heritage',
-    subtitle: 'Limited micro-rotor craftsmanship',
-    image:
-      'https://images.unsplash.com/photo-1523170335684-f032aff67212?w=900&auto=format&fit=crop&q=80',
-  },
-  {
-    title: 'Midnight Ocean',
-    subtitle: 'Diver editions with ceramic bezels',
-    image:
-      'https://images.unsplash.com/photo-1535632066927-ab7c9ab60908?w=900&auto=format&fit=crop&q=80',
-  },
-  {
-    title: 'Noir Atelier',
-    subtitle: 'Stealth silhouettes for modern connoisseurs',
-    image:
-      'https://images.unsplash.com/photo-1617038260897-41a1f14a8ca0?w=900&auto=format&fit=crop&q=80',
-  },
+  { title: 'The Dress Edit', subtitle: 'Pure lines, enduring elegance', image: 'https://images.unsplash.com/photo-1508057198894-247b23fe5ade?w=1000&auto=format&fit=crop&q=85' },
+  { title: 'The Diver’s Edit', subtitle: 'Engineered beyond the shoreline', image: 'https://images.unsplash.com/photo-1548171915-e79a380a2aee?w=1000&auto=format&fit=crop&q=85' },
+  { title: 'Complications', subtitle: 'Mechanical art in motion', image: 'https://images.unsplash.com/photo-1524805444758-089113d48a6d?w=1000&auto=format&fit=crop&q=85' },
 ]
 
-const featuredWatches = [
-  {
-    name: 'Aurelia Grand Tour',
-    price: '$24,900',
-    tag: 'New arrival',
-    image:
-      'https://images.unsplash.com/photo-1511379938547-c1f69419868d?w=900&auto=format&fit=crop&q=80',
-  },
-  {
-    name: 'Vesper Tourbillon',
-    price: '$41,600',
-    tag: 'Bespoke',
-    image:
-      'https://images.unsplash.com/photo-1468495244123-6c6c332eeece?w=900&auto=format&fit=crop&q=80',
-  },
-  {
-    name: 'Monarch Chronograph',
-    price: '$18,300',
-    tag: 'Best seller',
-    image:
-      'https://images.unsplash.com/photo-1524805444758-089113d48a6d?w=900&auto=format&fit=crop&q=80',
-  },
+const watches = [
+  { name: 'Aurelia 38', reference: 'AUTOMATIC · 38 MM', price: '$18,400', tag: 'New season', image: 'https://images.unsplash.com/photo-1524805444758-089113d48a6d?w=900&auto=format&fit=crop&q=85' },
+  { name: 'Orion No. 7', reference: 'CHRONOGRAPH · 41 MM', price: '$24,900', tag: 'Collector’s choice', image: 'https://images.unsplash.com/photo-1523170335684-f032aff67212?w=900&auto=format&fit=crop&q=85' },
+  { name: 'Meridian GMT', reference: 'GMT · 40 MM', price: '$16,800', tag: 'Just arrived', image: 'https://images.unsplash.com/photo-1547996160-81dfa63595aa?w=900&auto=format&fit=crop&q=85' },
+  { name: 'Sélène Moonphase', reference: 'MOONPHASE · 36 MM', price: '$21,600', tag: 'Limited series', image: 'https://images.unsplash.com/photo-1539874754764-5a96559165b0?w=900&auto=format&fit=crop&q=85' },
+  { name: 'Atlas Diver', reference: 'AUTOMATIC · 43 MM', price: '$14,200', tag: 'In demand', image: 'https://images.unsplash.com/photo-1549972574-8e3e1ed6a347?w=900&auto=format&fit=crop&q=85' },
+  { name: 'Vesper Calendar', reference: 'ANNUAL CALENDAR · 40 MM', price: '$28,100', tag: 'Private selection', image: 'https://images.unsplash.com/photo-1614164185128-e4ec99c436d7?w=900&auto=format&fit=crop&q=85' },
 ]
 
-const stats = [
-  { value: '98.7%', label: 'Client satisfaction' },
-  { value: '24/7', label: 'Private concierge support' },
-  { value: '40+', label: 'Global showcase lounges' },
-  { value: '5y', label: 'International warranty' },
+const gallery = [
+  { image: 'https://images.unsplash.com/photo-1612817159949-195b6eb9e31a?w=1000&auto=format&fit=crop&q=85', label: 'A study in detail' },
+  { image: 'https://images.unsplash.com/photo-1522312346375-d1a52e2b99b3?w=1000&auto=format&fit=crop&q=85', label: 'Precision, worn daily' },
+  { image: 'https://images.unsplash.com/photo-1524592094714-0f0654e20314?w=1000&auto=format&fit=crop&q=85', label: 'The collector’s ritual' },
+  { image: 'https://images.unsplash.com/photo-1542496658-e33a6d0d50f6?w=1000&auto=format&fit=crop&q=85', label: 'Form follows movement' },
 ]
 
-const testimonials = [
-  {
-    quote:
-      'Chronova delivered a shopping experience that felt as refined as the watches themselves.',
-    author: 'Aurelia Vance',
-    role: 'Private collector',
-  },
-  {
-    quote:
-      'Every detail felt intentional—from the first consultation to the white-glove delivery.',
-    author: 'Marcus Bell',
-    role: 'Luxury advisor',
-  },
+const journal = [
+  { date: '06.14.2026', title: 'The quiet return of the precious-metal dress watch', image: 'https://images.unsplash.com/photo-1451859757888-9f5e9c4a6d0b?w=800&auto=format&fit=crop&q=85' },
+  { date: '05.28.2026', title: 'How to build a watch collection with intention', image: 'https://images.unsplash.com/photo-1594534475808-b18fc33b045e?w=800&auto=format&fit=crop&q=85' },
 ]
 
-const newsItems = [
-  {
-    title: 'Why collectors are choosing titanium cases in 2026',
-    blurb: 'A look at the materials shaping the next generation of horology.',
-  },
-  {
-    title: 'Inside the atelier: hand-finished complications',
-    blurb: 'Discover the craftsmanship behind each signature movement.',
-  },
-]
-
-const faqItems = [
-  {
-    question: 'Do you offer private appointments?',
-    answer: 'Yes. Our advisors can arrange bespoke consultations and private viewings.',
-  },
-  {
-    question: 'Can I reserve a watch before it launches?',
-    answer: 'Absolutely. Clients receive early access and concierge support for limited releases.',
-  },
-  {
-    question: 'Are international deliveries available?',
-    answer: 'We provide secure global shipping with insured white-glove delivery.',
-  },
-]
+const reveal = { initial: { opacity: 0, y: 28 }, whileInView: { opacity: 1, y: 0 }, viewport: { once: true, amount: 0.2 }, transition: { duration: 0.65 } }
 
 export function ChronovaMarketplace() {
-  return (
-    <div className="min-h-screen bg-[radial-gradient(circle_at_top_left,_rgba(212,175,55,0.16),_transparent_30%),linear-gradient(135deg,_#050505_0%,_#121212_45%,_#090909_100%)] text-luxury-white">
-      <Header />
-      <main className="pt-24">
-        <section className="mx-auto flex max-w-7xl flex-col gap-10 px-6 pb-16 pt-10 lg:px-8 lg:pb-24 lg:pt-16">
-          <div className="grid items-center gap-10 lg:grid-cols-[1.1fr_0.9fr]">
-            <motion.div
-              initial={{ opacity: 0, y: 24 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.6 }}
-              className="space-y-8"
-            >
-              <div className="inline-flex items-center gap-2 rounded-full border border-luxury-gold/30 bg-luxury-gold/10 px-4 py-2 text-sm text-luxury-gold">
-                <Sparkles className="h-4 w-4" />
-                The new standard of luxury timekeeping
-              </div>
-              <div className="space-y-4">
-                <h1 className="max-w-3xl font-heading text-4xl leading-tight sm:text-5xl lg:text-7xl">
-                  Chronova brings timeless Swiss craftsmanship to your wrist.
-                </h1>
-                <p className="max-w-2xl text-lg text-luxury-light-gray/80 sm:text-xl">
-                  Discover sculptural design, rare complications, and a concierge-level marketplace tailored for collectors and modern connoisseurs.
-                </p>
-              </div>
-              <div className="flex flex-col gap-4 sm:flex-row">
-                <Button size="lg">Explore the collection</Button>
-                <Button variant="secondary" size="lg">
-                  Book a private consultation
-                </Button>
-              </div>
-              <div className="flex flex-wrap gap-4 text-sm text-luxury-light-gray/70">
-                <span className="flex items-center gap-2 rounded-full border border-white/10 bg-white/5 px-3 py-2">
-                  <ShieldCheck className="h-4 w-4 text-luxury-gold" />
-                  Secure authentication
-                </span>
-                <span className="flex items-center gap-2 rounded-full border border-white/10 bg-white/5 px-3 py-2">
-                  <Gem className="h-4 w-4 text-luxury-gold" />
-                  Bespoke finishing
-                </span>
-                <span className="flex items-center gap-2 rounded-full border border-white/10 bg-white/5 px-3 py-2">
-                  <Clock3 className="h-4 w-4 text-luxury-gold" />
-                  White-glove delivery
-                </span>
-              </div>
-            </motion.div>
+  return <div id="top" className="min-h-screen overflow-hidden bg-[#0a0b0d] text-white selection:bg-luxury-gold selection:text-black">
+    <Header />
+    <main>
+      <section className="relative min-h-[790px] overflow-hidden pt-[76px]">
+        <motion.img initial={{ scale: 1.12 }} animate={{ scale: 1 }} transition={{ duration: 1.8, ease: 'easeOut' }} src="https://images.unsplash.com/photo-1524805444758-089113d48a6d?w=2000&auto=format&fit=crop&q=90" alt="Chronova luxury timepiece" className="absolute inset-0 h-full w-full object-cover object-[62%_center] opacity-75" />
+        <div className="absolute inset-0 bg-[linear-gradient(90deg,rgba(7,8,10,.98)_0%,rgba(7,8,10,.78)_35%,rgba(7,8,10,.1)_80%),linear-gradient(0deg,rgba(7,8,10,.92)_0%,transparent_45%)]" />
+        <div className="animate-ambient absolute -left-24 top-28 h-80 w-80 rounded-full bg-luxury-gold/10 blur-[120px]" />
+        <motion.div initial={{ opacity: 0, y: 28 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: .8 }} className="relative mx-auto flex min-h-[714px] max-w-[1440px] flex-col justify-center px-6 pb-20 sm:px-8 lg:px-12">
+          <p className="mb-6 flex items-center gap-2 text-[11px] font-medium uppercase tracking-[0.28em] text-luxury-gold"><span className="h-px w-8 bg-luxury-gold" /> Introducing the 2026 edit</p>
+          <h1 className="max-w-3xl font-heading text-5xl leading-[.98] tracking-[-.035em] sm:text-6xl lg:text-[82px]">A lifetime,<br /><em className="font-normal text-luxury-gold">measured beautifully.</em></h1>
+          <p className="mt-7 max-w-md text-base leading-7 text-white/65">Exceptional timepieces, expertly sourced and personally presented for those who understand that time is the ultimate luxury.</p>
+          <div className="mt-9 flex flex-col gap-3 sm:flex-row"><Button size="lg" className="group"><span>Explore timepieces</span><ArrowRight className="ml-2 h-4 w-4 transition-transform group-hover:translate-x-1" /></Button><Button variant="secondary" size="lg">Book an appointment</Button></div>
+          <div className="mt-16 flex flex-wrap gap-x-8 gap-y-4 text-xs text-white/55"><span className="flex items-center gap-2"><ShieldCheck className="h-4 w-4 text-luxury-gold" /> Authenticated provenance</span><span className="flex items-center gap-2"><Gem className="h-4 w-4 text-luxury-gold" /> Curated by specialists</span></div>
+        </motion.div>
+        <motion.div animate={{ y: [0, -8, 0] }} transition={{ duration: 4.5, repeat: Infinity, ease: 'easeInOut' }} className="absolute bottom-7 right-6 hidden border border-white/15 bg-black/25 p-4 text-right backdrop-blur-xl sm:block lg:right-12"><p className="text-[10px] uppercase tracking-[.22em] text-white/45">Featured timepiece</p><p className="mt-1 font-heading text-xl">Meridian Chronograph</p><p className="mt-1 text-xs text-luxury-gold">Discover the story <ArrowRight className="inline h-3.5 w-3.5" /></p></motion.div>
+      </section>
 
-            <motion.div
-              initial={{ opacity: 0, x: 24 }}
-              animate={{ opacity: 1, x: 0 }}
-              transition={{ duration: 0.7, delay: 0.1 }}
-              className="relative"
-            >
-              <div className="absolute inset-0 rounded-[2rem] bg-gradient-to-br from-luxury-gold/30 to-transparent blur-3xl" />
-              <Card className="relative overflow-hidden border-luxury-gold/30 bg-luxury-black/70 p-3">
-                <img
-                  src="https://images.unsplash.com/photo-1547996160-81dfa63595aa?w=1400&auto=format&fit=crop&q=80"
-                  alt="Luxury Chronova watch showcase"
-                  className="h-[520px] w-full rounded-[1.5rem] object-cover"
-                />
-                <div className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-luxury-black via-luxury-black/70 to-transparent p-8">
-                  <div className="rounded-2xl border border-white/10 bg-black/40 p-4 backdrop-blur-xl">
-                    <p className="text-sm uppercase tracking-[0.3em] text-luxury-gold">Private edition</p>
-                    <div className="mt-2 flex items-center justify-between gap-4">
-                      <div>
-                        <p className="text-xl font-semibold">Aurelia Skeleton</p>
-                        <p className="text-sm text-luxury-light-gray/80">Swiss chronometer • 42mm</p>
-                      </div>
-                      <p className="font-heading text-2xl text-luxury-white">$32,400</p>
-                    </div>
-                  </div>
-                </div>
-              </Card>
-            </motion.div>
-          </div>
-        </section>
+      <section className="overflow-hidden border-y border-white/10 bg-[#0e1013] py-5"><div className="animate-marquee flex w-max items-center gap-9 text-[10px] uppercase tracking-[.25em] text-white/45"><span>A curated house of modern horology</span><span className="text-luxury-gold">✦</span><span>Geneva</span><span>Paris</span><span>New York</span><span>Authenticated timepieces</span><span className="text-luxury-gold">✦</span><span>A curated house of modern horology</span><span>Geneva</span><span>Paris</span><span>New York</span></div></section>
 
-        <section className="mx-auto max-w-7xl px-6 py-8 lg:px-8">
-          <div className="flex flex-wrap items-center justify-center gap-4 rounded-[2rem] border border-white/10 bg-white/5 p-6 backdrop-blur-luxury sm:gap-8">
-            {['AURELIA', 'MONARCH', 'VINTAGE', 'ORION', 'MERCURY'].map((brand) => (
-              <span key={brand} className="text-sm font-semibold uppercase tracking-[0.35em] text-luxury-light-gray/60">
-                {brand}
-              </span>
-            ))}
-          </div>
-        </section>
+      <section className="mx-auto max-w-[1440px] px-6 pt-16 sm:px-8 lg:px-12 lg:pt-24"><motion.div {...reveal} className="grid gap-4 md:grid-cols-[1.2fr_.8fr]"><div className="group relative min-h-[470px] overflow-hidden"><img loading="lazy" src="https://images.unsplash.com/photo-1548171915-e79a380a2aee?w=1600&auto=format&fit=crop&q=85" alt="Chronova sports watch on a dark background" className="h-full w-full object-cover transition duration-1000 group-hover:scale-105" /><div className="absolute inset-0 bg-gradient-to-t from-black/85 via-black/5 to-transparent" /><motion.div animate={{ y: [0, -7, 0] }} transition={{ duration: 4, repeat: Infinity, ease: 'easeInOut' }} className="absolute bottom-7 left-7 border border-white/15 bg-black/35 p-5 backdrop-blur-xl"><p className="text-[10px] uppercase tracking-[.2em] text-luxury-gold">Featured story</p><p className="mt-2 font-heading text-2xl">Depth without limits.</p><p className="mt-2 text-xs text-white/60">The Atlas Diver — built for the unexplored.</p></motion.div></div><div className="grid gap-4 sm:grid-cols-2 md:grid-cols-1">{gallery.slice(0, 2).map((item, index) => <motion.div key={item.label} whileHover={{ y: -6 }} transition={{ type: 'spring', stiffness: 280, damping: 20 }} className="group relative min-h-[225px] overflow-hidden"><img loading="lazy" src={item.image} alt={item.label} className="h-full w-full object-cover transition duration-700 group-hover:scale-110" /><div className="absolute inset-0 bg-gradient-to-t from-black/80 to-transparent" /><p className="absolute bottom-5 left-5 text-xs uppercase tracking-[.16em] text-white/75">0{index + 1} · {item.label}</p></motion.div>)}</div></motion.div></section>
 
-        <section id="collections" className="mx-auto max-w-7xl px-6 py-16 lg:px-8 lg:py-24">
-          <div className="mb-10 flex flex-col gap-4 md:flex-row md:items-end md:justify-between">
-            <div>
-              <p className="text-sm uppercase tracking-[0.35em] text-luxury-gold">Curated collections</p>
-              <h2 className="mt-2 font-heading text-3xl text-luxury-white sm:text-4xl">
-                Signature stories in every case.
-              </h2>
-            </div>
-            <Button variant="ghost" className="w-fit">
-              Explore all watches <ChevronRight className="ml-2 h-4 w-4" />
-            </Button>
-          </div>
-          <div className="grid gap-6 lg:grid-cols-3">
-            {collections.map((item, index) => (
-              <motion.article
-                key={item.title}
-                initial={{ opacity: 0, y: 18 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                transition={{ duration: 0.45, delay: index * 0.08 }}
-                viewport={{ once: true }}
-                className="group overflow-hidden rounded-[2rem] border border-white/10 bg-luxury-black/60"
-              >
-                <img src={item.image} alt={item.title} className="h-72 w-full object-cover transition duration-500 group-hover:scale-105" />
-                <div className="p-6">
-                  <p className="text-sm uppercase tracking-[0.3em] text-luxury-gold">{item.subtitle}</p>
-                  <h3 className="mt-3 font-heading text-2xl text-luxury-white">{item.title}</h3>
-                  <p className="mt-3 text-sm text-luxury-light-gray/70">
-                    Crafted with elevated complications, luminous dials, and understated luxury.
-                  </p>
-                </div>
-              </motion.article>
-            ))}
-          </div>
-        </section>
+      <section id="collections" className="mx-auto max-w-[1440px] px-6 py-24 sm:px-8 lg:px-12 lg:py-32"><motion.div {...reveal} className="mb-12 flex flex-col justify-between gap-5 sm:flex-row sm:items-end"><div><p className="text-[11px] uppercase tracking-[.24em] text-luxury-gold">Curated collections</p><h2 className="mt-3 font-heading text-4xl tracking-[-.03em] sm:text-5xl">Find your signature.</h2></div><a href="#watches" className="inline-flex items-center gap-2 text-xs uppercase tracking-[.18em] text-white/60 hover:text-luxury-gold">View all collections <ArrowRight className="h-4 w-4" /></a></motion.div><div className="grid gap-5 lg:grid-cols-3">{collections.map((collection, index) => <motion.a {...reveal} whileHover={{ y: -10, rotateX: 2 }} style={{ transformPerspective: 1000 }} transition={{ duration: .65, delay: index * .12 }} key={collection.title} href="#watches" className="group relative h-[440px] overflow-hidden rounded-[2px] border border-white/10 bg-white/5 shadow-2xl"><img loading="lazy" src={collection.image} alt={collection.title} className="h-full w-full object-cover transition duration-700 group-hover:scale-105" /><div className="absolute inset-0 bg-gradient-to-t from-black/90 via-black/10 to-transparent" /><div className="absolute bottom-0 p-7"><p className="text-[10px] uppercase tracking-[.18em] text-luxury-gold">{collection.subtitle}</p><h3 className="mt-2 font-heading text-3xl">{collection.title}</h3><span className="mt-5 inline-flex items-center gap-2 text-xs text-white/65 transition group-hover:text-white">Explore <ChevronRight className="h-4 w-4" /></span></div></motion.a>)}</div></section>
 
-        <section className="mx-auto max-w-7xl px-6 py-16 lg:px-8 lg:py-24">
-          <div className="mb-10 flex flex-col gap-4 md:flex-row md:items-end md:justify-between">
-            <div>
-              <p className="text-sm uppercase tracking-[0.35em] text-luxury-gold">Featured timepieces</p>
-              <h2 className="mt-2 font-heading text-3xl text-luxury-white sm:text-4xl">
-                The most requested watches this season.
-              </h2>
-            </div>
-          </div>
-          <div className="grid gap-6 lg:grid-cols-3">
-            {featuredWatches.map((watch, index) => (
-              <motion.div
-                key={watch.name}
-                initial={{ opacity: 0, y: 20 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                transition={{ duration: 0.45, delay: index * 0.08 }}
-                viewport={{ once: true }}
-              >
-                <Card className="overflow-hidden border-luxury-gold/20 bg-luxury-charcoal/60">
-                  <img src={watch.image} alt={watch.name} className="h-64 w-full object-cover" />
-                  <CardContent className="space-y-4">
-                    <div className="flex items-center justify-between gap-3">
-                      <span className="rounded-full border border-luxury-gold/30 px-3 py-1 text-xs uppercase tracking-[0.3em] text-luxury-gold">
-                        {watch.tag}
-                      </span>
-                      <div className="flex items-center gap-1 text-sm text-luxury-gold">
-                        <Star className="h-4 w-4 fill-luxury-gold" />
-                        4.9
-                      </div>
-                    </div>
-                    <div>
-                      <h3 className="font-heading text-2xl text-luxury-white">{watch.name}</h3>
-                      <p className="mt-2 text-sm text-luxury-light-gray/70">
-                        Sculpted cases, sapphire crystals, and exceptional movement finishing.
-                      </p>
-                    </div>
-                    <div className="flex items-center justify-between">
-                      <p className="font-heading text-xl text-luxury-white">{watch.price}</p>
-                      <Button size="sm">View piece</Button>
-                    </div>
-                  </CardContent>
-                </Card>
-              </motion.div>
-            ))}
-          </div>
-        </section>
+      <section id="watches" className="border-y border-white/10 bg-[#0e1013]"><div className="mx-auto max-w-[1440px] px-6 py-24 sm:px-8 lg:px-12 lg:py-32"><motion.div {...reveal} className="mb-12 max-w-xl"><p className="text-[11px] uppercase tracking-[.24em] text-luxury-gold">Selected for you</p><h2 className="mt-3 font-heading text-4xl tracking-[-.03em] sm:text-5xl">Objects of lasting fascination.</h2><p className="mt-5 text-sm leading-7 text-white/55">A wider selection of exceptional pieces, each ready for closer inspection.</p></motion.div><div className="grid gap-x-6 gap-y-12 md:grid-cols-3">{watches.map((watch, index) => <motion.article {...reveal} whileHover={{ y: -8 }} transition={{ duration: .55, delay: index * .08 }} key={watch.name} className="group"><div className="relative aspect-[4/5] overflow-hidden bg-[#17191d] shadow-[0_25px_55px_rgba(0,0,0,.3)]"><img loading="lazy" src={watch.image} alt={watch.name} className="h-full w-full object-cover transition duration-700 group-hover:scale-110" /><div className="pointer-events-none absolute inset-0 bg-[linear-gradient(115deg,transparent_25%,rgba(255,255,255,.18)_45%,transparent_65%)] opacity-0 transition duration-700 group-hover:translate-x-full group-hover:opacity-100" /><span className="absolute left-4 top-4 bg-black/55 px-3 py-1.5 text-[9px] uppercase tracking-[.16em] text-white/80 backdrop-blur">{watch.tag}</span><button className="absolute right-4 top-4 rounded-full border border-white/20 bg-black/30 p-2.5 opacity-0 backdrop-blur transition group-hover:opacity-100" aria-label={`Save ${watch.name}`}><Sparkles className="h-4 w-4 text-white" /></button></div><div className="flex items-start justify-between gap-3 pt-5"><div><p className="text-[10px] tracking-[.16em] text-white/45">{watch.reference}</p><h3 className="mt-2 font-heading text-2xl">{watch.name}</h3></div><p className="mt-5 whitespace-nowrap text-sm text-luxury-gold">{watch.price}</p></div><a href="#" className="mt-4 inline-flex items-center gap-2 text-[11px] uppercase tracking-[.16em] text-white/50 transition hover:text-white">View timepiece <ArrowRight className="h-3.5 w-3.5" /></a></motion.article>)}</div></div></section>
 
-        <section className="mx-auto max-w-7xl px-6 py-16 lg:px-8 lg:py-24">
-          <Card className="border-luxury-gold/20 bg-gradient-to-br from-luxury-charcoal/80 to-luxury-black/80 p-6 sm:p-10">
-            <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-4">
-              {stats.map((stat) => (
-                <div key={stat.label} className="rounded-2xl border border-white/10 bg-white/5 p-5 text-center">
-                  <p className="font-heading text-3xl text-luxury-white">{stat.value}</p>
-                  <p className="mt-2 text-sm text-luxury-light-gray/70">{stat.label}</p>
-                </div>
-              ))}
-            </div>
-          </Card>
-        </section>
+      <section className="mx-auto max-w-[1440px] px-6 py-20 sm:px-8 lg:px-12 lg:py-28"><motion.div {...reveal} className="mb-8"><p className="text-[11px] uppercase tracking-[.24em] text-luxury-gold">In the world of Chronova</p><h2 className="mt-3 font-heading text-4xl tracking-[-.03em] sm:text-5xl">The details remain.</h2></motion.div><div className="grid grid-cols-2 gap-3 lg:grid-cols-4">{gallery.slice(2).concat(gallery.slice(0, 2)).map((item, index) => <motion.figure key={`${item.label}-${index}`} whileHover={{ scale: 1.02 }} className="group relative aspect-square overflow-hidden"><img loading="lazy" src={item.image} alt={item.label} className="h-full w-full object-cover transition duration-700 group-hover:scale-110" /><figcaption className="absolute inset-x-0 bottom-0 translate-y-full bg-black/60 p-4 text-[10px] uppercase tracking-[.16em] text-white/75 backdrop-blur transition duration-500 group-hover:translate-y-0">{item.label}</figcaption></motion.figure>)}</div></section>
 
-        <section className="mx-auto max-w-7xl px-6 py-16 lg:px-8 lg:py-24">
-          <div className="grid gap-6 lg:grid-cols-[1.2fr_0.8fr]">
-            <Card className="border-luxury-gold/20 bg-luxury-charcoal/60 p-6 sm:p-8">
-              <div className="mb-6">
-                <p className="text-sm uppercase tracking-[0.35em] text-luxury-gold">Client voices</p>
-                <h2 className="mt-2 font-heading text-3xl text-luxury-white">Luxury service designed around trust.</h2>
-              </div>
-              <div className="space-y-4">
-                {testimonials.map((item) => (
-                  <div key={item.author} className="rounded-2xl border border-white/10 bg-black/20 p-5">
-                    <p className="text-luxury-light-gray/80">“{item.quote}”</p>
-                    <div className="mt-4">
-                      <p className="font-semibold text-luxury-white">{item.author}</p>
-                      <p className="text-sm text-luxury-light-gray/60">{item.role}</p>
-                    </div>
-                  </div>
-                ))}
-              </div>
-            </Card>
+      <section className="mx-auto grid max-w-[1440px] gap-12 px-6 py-24 sm:px-8 lg:grid-cols-2 lg:items-center lg:gap-24 lg:px-12 lg:py-32"><motion.div {...reveal} className="relative"><div className="animate-ambient absolute -inset-8 rounded-full bg-luxury-gold/10 blur-3xl" /><img loading="lazy" className="relative aspect-square w-full object-cover" src="https://images.unsplash.com/photo-1518546305927-5a555bb7020d?w=1200&auto=format&fit=crop&q=85" alt="Master watchmaker at work" /><button className="absolute inset-0 m-auto grid h-16 w-16 place-items-center rounded-full border border-white/30 bg-black/40 text-white backdrop-blur transition hover:scale-110" aria-label="Play craftsmanship film"><Play className="ml-1 h-5 w-5 fill-current" /></button></motion.div><motion.div {...reveal}><p className="text-[11px] uppercase tracking-[.24em] text-luxury-gold">The Chronova standard</p><h2 className="mt-4 font-heading text-4xl leading-tight tracking-[-.03em] sm:text-5xl">Trust is part of every timepiece.</h2><p className="mt-6 max-w-lg text-sm leading-7 text-white/58">We look beyond condition. Every watch is inspected for authenticity, provenance, and mechanical integrity by specialists who treat horology as a discipline.</p><div className="mt-8 space-y-4">{['Multi-point authentication', 'Documented provenance', 'International insured delivery'].map((item) => <p key={item} className="flex items-center gap-3 text-sm text-white/80"><span className="grid h-5 w-5 place-items-center rounded-full border border-luxury-gold/50"><Check className="h-3 w-3 text-luxury-gold" /></span>{item}</p>)}</div><Button variant="ghost" className="mt-8 -ml-4">Discover our process <ArrowRight className="ml-2 h-4 w-4" /></Button></motion.div></section>
 
-            <div className="space-y-6">
-              <Card className="border-luxury-gold/20 bg-luxury-black/70 p-6">
-                <CardHeader className="p-0">
-                  <CardTitle>From our journal</CardTitle>
-                  <CardDescription>Artful insights into our latest releases.</CardDescription>
-                </CardHeader>
-                <CardContent className="space-y-4 p-0 pt-4">
-                  {newsItems.map((item) => (
-                    <div key={item.title} className="rounded-2xl border border-white/10 bg-white/5 p-4">
-                      <h3 className="font-semibold text-luxury-white">{item.title}</h3>
-                      <p className="mt-2 text-sm text-luxury-light-gray/70">{item.blurb}</p>
-                    </div>
-                  ))}
-                </CardContent>
-              </Card>
+      <section className="mx-auto max-w-[1440px] px-6 pb-24 sm:px-8 lg:px-12 lg:pb-32"><div className="grid overflow-hidden border border-white/10 bg-[#111317] lg:grid-cols-[1.1fr_.9fr]"><div className="p-8 sm:p-12 lg:p-16"><p className="text-[11px] uppercase tracking-[.24em] text-luxury-gold">Private client service</p><h2 className="mt-4 max-w-lg font-heading text-4xl tracking-[-.03em] sm:text-5xl">A more personal way to acquire.</h2><p className="mt-6 max-w-md text-sm leading-7 text-white/55">From first consideration to delivery, your dedicated advisor is there with considered guidance and access to exceptional pieces.</p><Button className="mt-8">Arrange a consultation <ArrowRight className="ml-2 h-4 w-4" /></Button></div><div className="group relative min-h-[330px]"><img loading="lazy" src="https://images.unsplash.com/photo-1594576722512-5820291d4c2f?w=1000&auto=format&fit=crop&q=85" alt="Private Chronova consultation" className="absolute h-full w-full object-cover transition duration-1000 group-hover:scale-105" /><div className="absolute inset-0 bg-luxury-gold/10 mix-blend-overlay" /></div></div></section>
 
-              <Card className="border-luxury-gold/20 bg-luxury-black/70 p-6">
-                <CardHeader className="p-0">
-                  <CardTitle>Frequently asked questions</CardTitle>
-                </CardHeader>
-                <CardContent className="space-y-4 p-0 pt-4">
-                  {faqItems.map((item) => (
-                    <div key={item.question} className="rounded-2xl border border-white/10 bg-white/5 p-4">
-                      <p className="font-semibold text-luxury-white">{item.question}</p>
-                      <p className="mt-2 text-sm text-luxury-light-gray/70">{item.answer}</p>
-                    </div>
-                  ))}
-                </CardContent>
-              </Card>
-            </div>
-          </div>
-        </section>
+      <section id="journal" className="border-t border-white/10 bg-[#0e1013]"><div className="mx-auto max-w-[1440px] px-6 py-24 sm:px-8 lg:px-12 lg:py-32"><div className="mb-12 flex items-end justify-between"><div><p className="text-[11px] uppercase tracking-[.24em] text-luxury-gold">The Journal</p><h2 className="mt-3 font-heading text-4xl tracking-[-.03em] sm:text-5xl">Beyond the dial.</h2></div><a href="#" className="hidden text-xs uppercase tracking-[.16em] text-white/55 hover:text-luxury-gold sm:block">Read all stories</a></div><div className="grid gap-6 md:grid-cols-2">{journal.map((article) => <motion.article whileHover={{ y: -5 }} key={article.title} className="group grid gap-5 sm:grid-cols-[.8fr_1fr]"><div className="aspect-[4/3] overflow-hidden"><img loading="lazy" src={article.image} alt="" className="h-full w-full object-cover transition duration-700 group-hover:scale-105" /></div><div className="py-2"><p className="text-[10px] tracking-[.16em] text-luxury-gold">{article.date}</p><h3 className="mt-3 font-heading text-2xl leading-snug">{article.title}</h3><a href="#" className="mt-5 inline-flex items-center gap-2 text-[11px] uppercase tracking-[.16em] text-white/50 group-hover:text-white">Read story <ArrowRight className="h-3.5 w-3.5" /></a></div></motion.article>)}</div></div></section>
 
-        <section className="mx-auto max-w-7xl px-6 pb-20 pt-8 lg:px-8">
-          <Card className="overflow-hidden border-luxury-gold/20 bg-gradient-to-r from-luxury-charcoal/80 to-luxury-black/80 p-8 sm:p-10">
-            <div className="flex flex-col gap-6 lg:flex-row lg:items-center lg:justify-between">
-              <div>
-                <p className="text-sm uppercase tracking-[0.35em] text-luxury-gold">Stay connected</p>
-                <h2 className="mt-2 font-heading text-3xl text-luxury-white">Receive launch notices and private previews.</h2>
-              </div>
-              <div className="flex flex-col gap-3 sm:flex-row">
-                <input
-                  type="email"
-                  placeholder="Enter your email"
-                  className="rounded-full border border-white/10 bg-black/30 px-4 py-3 text-luxury-white outline-none ring-0 placeholder:text-luxury-light-gray/50"
-                />
-                <Button>Join the list</Button>
-              </div>
-            </div>
-          </Card>
-        </section>
-      </main>
-      <Footer />
-    </div>
-  )
+      <section className="relative overflow-hidden border-t border-white/10 bg-[#0a0b0d]"><div className="animate-ambient absolute left-1/2 top-0 h-80 w-80 -translate-x-1/2 rounded-full bg-luxury-gold/10 blur-[130px]" /><div className="relative mx-auto max-w-2xl px-6 py-24 text-center sm:px-8 lg:py-28"><p className="text-[11px] uppercase tracking-[.24em] text-luxury-gold">Chronova letter</p><h2 className="mt-3 font-heading text-4xl tracking-[-.03em] sm:text-5xl">Keep time with us.</h2><p className="mx-auto mt-5 max-w-md text-sm leading-7 text-white/55">Early access to notable arrivals, collector insights, and invitations to private viewings.</p><form className="mx-auto mt-8 flex max-w-md flex-col gap-3 sm:flex-row"><input type="email" placeholder="Your email address" className="h-12 flex-1 border border-white/15 bg-white/5 px-4 text-sm text-white outline-none placeholder:text-white/35 focus:border-luxury-gold" /><Button type="submit">Subscribe</Button></form><p className="mt-4 text-[10px] text-white/35">By subscribing, you agree to our privacy policy.</p></div></section>
+    </main><Footer />
+  </div>
 }
 
 export default ChronovaMarketplace

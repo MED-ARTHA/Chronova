@@ -21,7 +21,7 @@ html {
 body {
   @apply bg-luxury-black text-luxury-light-gray font-luxury;
   line-height: 1.6;
-  background-image: radial-gradient(circle at top left, rgba(212, 175, 55, 0.12), transparent 30%);
+  background-image: radial-gradient(circle at top left, rgba(212, 175, 55, 0.08), transparent 30%);
 }
 
 #root {
@@ -66,4 +66,23 @@ input:focus-visible {
 
 a, button, input, select, textarea {
   @apply transition-colors duration-300;
+}
+
+img { display: block; }
+
+@keyframes ambient {
+  0%, 100% { transform: translate3d(0, 0, 0) scale(1); opacity: .65; }
+  50% { transform: translate3d(130px, 45px, 0) scale(1.18); opacity: 1; }
+}
+
+@keyframes marquee {
+  from { transform: translateX(0); }
+  to { transform: translateX(-38%); }
+}
+
+.animate-ambient { animation: ambient 12s ease-in-out infinite; }
+.animate-marquee { animation: marquee 24s linear infinite; }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; scroll-behavior: auto !important; }
 }
