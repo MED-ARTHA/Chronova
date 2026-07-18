@@ -1,0 +1,2 @@
+import { ShieldCheck } from 'lucide-react'
+export function FavoriteStats({ count }: { count: number }) { return <div className="flex flex-wrap items-center gap-x-6 gap-y-2 border-y border-white/10 py-4 text-[10px] uppercase tracking-[.15em] text-white/45"><span><b className="mr-1 text-white">{count}</b> watches saved</span><span><b className="mr-1 text-white">100%</b> authenticated</span><span className="flex items-center gap-1.5 text-luxury-gold"><ShieldCheck className="h-3.5 w-3.5" />Chronova protection</span></div> }
