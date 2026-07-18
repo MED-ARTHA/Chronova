@@ -1,6 +1,6 @@
 import { useMemo, useState } from 'react'
 import { AnimatePresence, motion } from 'motion/react'
-import { ArrowRight, ChevronDown, Heart, PackageCheck, Search, SlidersHorizontal, Sparkles, X } from 'lucide-react'
+import { ArrowRight, ChevronDown, Heart, Search, SlidersHorizontal, Sparkles, X } from 'lucide-react'
 import { Header } from '@/components/layout/Header'
 import { Footer } from '@/components/layout/Footer'
 
@@ -47,8 +47,6 @@ export default function WatchCatalog() {
 function FilterSelect({ label, value, values, onChange }: { label: string; value: string; values: string[]; onChange: (value: string) => void }) {
   return <div><label className="mb-3 block text-[10px] uppercase tracking-[.18em] text-white/45">{label}</label><div className="relative"><select value={value} onChange={(event) => onChange(event.target.value)} className="w-full appearance-none border-b border-white/15 bg-transparent pb-2 text-sm text-white outline-none"><option>{value}</option>{values.filter((item) => item !== value).map((item) => <option className="bg-[#111318]" key={item}>{item}</option>)}</select><ChevronDown className="pointer-events-none absolute right-0 top-0.5 h-4 w-4 text-luxury-gold" /></div></div>
 }
-
-function Meta({ label, value }: { label: string; value: string }) { return <div><dt className="text-[9px] uppercase tracking-[.15em] text-white/35">{label}</dt><dd className="mt-1 text-white/70">{value}</dd></div> }
 
 function WatchCard({ watch, index, saved, onToggleSave }: { watch: Watch; index: number; saved: boolean; onToggleSave: () => void }) {
   const [image, setImage] = useState(watch.image)

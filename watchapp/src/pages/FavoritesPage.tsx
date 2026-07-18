@@ -7,7 +7,7 @@ import { FavoriteGrid } from '@/components/favorites/FavoriteGrid'
 import { FavoriteEmptyState } from '@/components/favorites/FavoriteEmptyState'
 import { FavoriteSkeleton } from '@/components/favorites/FavoriteSkeleton'
 import { FavoriteStats } from '@/components/favorites/FavoriteStats'
-import { FavoriteWatch } from '@/components/favorites/FavoriteCard'
+import type { FavoriteWatch } from '@/components/favorites/FavoriteCard'
 import { luxuryWatch, relatedProducts } from '@/data/mockData'
 
 function mapToFavorite(w: any, idx: number): FavoriteWatch {
@@ -111,7 +111,7 @@ export default function FavoritesPage() {
           {loading ? (
             <FavoriteSkeleton />
           ) : filtered.length === 0 ? (
-            <FavoriteEmptyState onExplore={() => (window.location.href = '/')} />
+            <FavoriteEmptyState onExplore={() => (window.location.hash = '#/watches')} />
           ) : (
             <FavoriteGrid watches={filtered} onRemove={handleRemove} onAddToCart={handleAddToCart} />
           )}

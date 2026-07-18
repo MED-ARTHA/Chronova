@@ -48,7 +48,9 @@ export function Header() {
         <div className="flex items-center gap-1 sm:gap-2">
           <button className="hidden rounded-full p-2.5 text-white/70 transition hover:bg-white/10 hover:text-white sm:block" aria-label="Search"><Search className="h-[18px] w-[18px]" /></button>
           <button className="hidden rounded-full p-2.5 text-white/70 transition hover:bg-white/10 hover:text-white md:block" aria-label="Account"><UserRound className="h-[18px] w-[18px]" /></button>
-          <button className="hidden rounded-full p-2.5 text-white/70 transition hover:bg-white/10 hover:text-white sm:block" aria-label="Wishlist"><Heart className="h-[18px] w-[18px]" /></button>
+          <a href="#/favorites" className="hidden rounded-full p-2.5 text-white/70 transition hover:bg-white/10 hover:text-white sm:block" aria-label="Wishlist">
+            <Heart className="h-[18px] w-[18px]" />
+          </a>
           <button className="relative rounded-full p-2.5 text-white/80 transition hover:bg-white/10 hover:text-white" aria-label="Shopping bag">
             <ShoppingBag className="h-[18px] w-[18px]" />
             <span className="absolute right-1 top-1 grid h-3.5 w-3.5 place-items-center rounded-full bg-luxury-gold text-[8px] font-bold text-black">1</span>
